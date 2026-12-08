@@ -1,20 +1,30 @@
 source_directories:
     - /PATH
 repositories:
-    - ssh://USER@HOST/home/USER_NAME/borg/REP_NAME/
+    - path: ssh://USER@HOST/home/USER_NAME/borg/REP_NAME/
+      label: <LABEL>
 
 (pour les installation spécifiques comme synology)
 remote_path: /usr/local/bin/borg
+
+retries: 2
+retry_wait: 5
+ssh_command: ssh -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=2
+lock_wait: 5
 
 relocated_repo_access_is_ok: true
 unknown_unencrypted_repo_access_is_ok: true
 check_i_know_what_i_am_doing: true
 
-keep_within: 48H
+extra_borg_options:
+    check: --repair
+
+keep_within: 24H
+keep_hourly: 24
 keep_daily: 5
 keep_weekly: 4
-keep_monthly: 11
-keep_yearly: 9
+keep_monthly: 2
+keep_yearly: 1
 
 checks:
     - name: disabled
@@ -25,6 +35,3 @@ checks:
     - name: extract
         frequency: 2 weeks
 check_last: 3
-
-extra_borg_options:
-    check: --repair
