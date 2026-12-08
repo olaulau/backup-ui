@@ -50,13 +50,13 @@ echo ""
 echo "pushing cache update"
 url="$server_name/backup-ui/cache/update/borg/$user_name/$repo_name"
 echo "=> $url"
-curl --location $url
+curl --connect-timeout 5 --location $url
 
 # also query _DEV URL
 echo ""
 url="$server_name/backup-ui_DEV/cache/update/borg/$user_name/$repo_name"
 echo "=> $url"
-curl --location $url
+curl --connect-timeout 5 --location $url
 echo ""
 
 echo "end : `date`"
